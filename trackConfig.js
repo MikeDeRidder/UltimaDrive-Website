@@ -1,0 +1,21 @@
+export const TRACK_CONFIG = {
+  lapsToWin: 3,
+  roadHalfWidth: 70,
+  edgePadding: 10,
+  playerStartProgress: 0,
+  playerStartSpeed: 4.5,
+  playerMinSpeed: 2,
+  playerMaxSpeed: 9,
+  waypoints: [
+    { x: 0, y: 0 },
+    { x: 240, y: 40 },
+    { x: 380, y: 260 },
+    { x: 120, y: 430 },
+    { x: -260, y: 470 },
+    { x: -420, y: 210 },
+    { x: -280, y: -120 },
+    { x: -20, y: -260 },
+    { x: 300, y: -220 },
+  ],
+  checkpointCount: 8,
+};

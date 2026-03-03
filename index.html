@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ultima Drive | Professionele Game Website</title>
+    <meta
+      name="description"
+      content="Ultima Drive is een professionele schoolproject-website met uitleg over de game, een speelbare 3D-demo en een complete Nederlandstalige presentatie."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index-CKn_fhWc.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-xCIsrNeF.css">
+  </head>
+  <body>
+    <div class="site-shell">
+      <div class="bg-orb orb-a" aria-hidden="true"></div>
+      <div class="bg-orb orb-b" aria-hidden="true"></div>
+
+      <header class="topbar container">
+        <a class="logo" href="#home" aria-label="Ultima Drive home">ULTIMA DRIVE</a>
+        <nav class="tabs" aria-label="Hoofdnavigatie">
+          <button class="tab-btn is-active" data-tab-target="home">Start</button>
+          <button class="tab-btn" data-tab-target="demo">Demo</button>
+          <button class="tab-btn" data-tab-target="features">Game-info</button>
+          <button class="tab-btn" data-tab-target="media">Video</button>
+        </nav>
+      </header>
+
+      <main class="container panel-stack">
+        <section class="panel is-active" id="home" data-tab-panel>
+          <div class="hero-grid">
+            <article class="hero-copy" data-reveal>
+              <p class="eyebrow">Neo Rotterdam Street League</p>
+              <h1>Een strakke en professionele website voor een complete racegame showcase.</h1>
+              <p class="lead">
+                Ultima Drive is gebouwd als volwaardige gamepresentatie. Je krijgt duidelijke informatie over de
+                gamewereld, de mechanics en de technische demo. Alles is opgezet alsof het een echte releasepagina is.
+              </p>
+              <div class="cta-row">
+                <button class="btn btn-primary" data-tab-target="demo">Speel de demo</button>
+                <button class="btn btn-secondary" data-tab-target="features">Lees over de game</button>
+              </div>
+            </article>
+
+            <aside class="glass-card" data-reveal>
+              <h2>Wat is Ultima Drive?</h2>
+              <p>
+                Ultima Drive is een futuristische city-racer waarin snelheid, controle en precisie centraal staan.
+                Je rijdt op een afgesloten stadscircuit met checkpoints en rondes, terwijl je verkeer ontwijkt en
+                je record probeert te verbeteren.
+              </p>
+              <ul>
+                <li>Third-person rijcamera met realistische follow.</li>
+                <li>3D-circuit met checkpoints en rondelogica.</li>
+                <li>Nitro, botsingen en scoreprogressie.</li>
+                <li>Volledig Nederlandstalige presentatie en UI.</li>
+              </ul>
+            </aside>
+          </div>
+
+          <div class="kpi-row" data-reveal>
+            <article><strong>Genre</strong><span>Arcade city racing</span></article>
+            <article><strong>Speelstijl</strong><span>Snelle korte races met focus op controle</span></article>
+            <article><strong>Doel</strong><span>Checkpoints volgen en rondes voltooien</span></article>
+            <article><strong>Platform</strong><span>Browserdemo op desktop en mobiel</span></article>
+          </div>
+
+          <section class="home-block" data-reveal>
+            <h2>Over de gamewereld</h2>
+            <div class="info-grid">
+              <article class="glass-card">
+                <h3>Stadssfeer</h3>
+                <p>
+                  Het circuit ligt in een neonachtige stadsomgeving met gebouwen rondom de track. Dit zorgt voor diepte,
+                  snelheidservaring en een duidelijke identiteit.
+                </p>
+              </article>
+              <article class="glass-card">
+                <h3>Racefocus</h3>
+                <p>
+                  De game draait om rijlijnen, timing en het slim inzetten van nitro. Je moet strak sturen, omdat te ver
+                  buiten de baan direct risico op crash geeft.
+                </p>
+              </article>
+              <article class="glass-card">
+                <h3>Progressie</h3>
+                <p>
+                  Tijdens een run bouw je score op via snelheid, afstand en checkpoints. Door fouten te vermijden en
+                  constant tempo te houden verbeter je je highscores.
+                </p>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section class="panel" id="demo" data-tab-panel>
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Speelbare Demo</p>
+            <h2>Third-person stadscircuit</h2>
+            <p>
+              <strong>W / ↑</strong> gas, <strong>S / ↓</strong> rem, <strong>A / D</strong> sturen,
+              <strong>Shift</strong> nitro. Volg de checkpoints op volgorde en maak 3 rondes zonder crash.
+            </p>
+          </div>
+
+          <div class="demo-layout">
+            <div class="game-panel" data-reveal>
+              <div class="hud-grid">
+                <span>Snelheid <strong id="speed">0</strong> km/u</span>
+                <span>Score <strong id="score">0</strong></span>
+                <span>Afstand <strong id="distance">0.00</strong> km</span>
+                <span>Nitro <strong id="nitro">100%</strong></span>
+                <span>Ronde <strong id="lap">1/3</strong></span>
+                <span>Checkpoint <strong id="checkpoint">1/8</strong></span>
+                <span>Record <strong id="best">0</strong></span>
+                <span>Status <strong id="state">Klaar</strong></span>
+              </div>
+
+              <canvas id="raceCanvas" width="960" height="560" aria-label="3D racegame"></canvas>
+
+              <div class="action-row">
+                <button id="startGame" class="btn btn-primary">Start race</button>
+                <button id="restartGame" class="btn btn-secondary">Herstart</button>
+              </div>
+
+              <div class="touch-row" aria-label="Touch-besturing">
+                <button id="touchLeft" class="btn btn-secondary">LINKS</button>
+                <button id="touchAccel" class="btn btn-secondary">GAS</button>
+                <button id="touchBrake" class="btn btn-secondary">REM</button>
+                <button id="touchNitro" class="btn btn-secondary">NITRO</button>
+                <button id="touchRight" class="btn btn-secondary">RECHTS</button>
+              </div>
+
+              <p id="gameStatus" class="status">Klik op "Start race" om te beginnen.</p>
+            </div>
+
+            <aside class="info-panel" data-reveal>
+              <h3>Uitleg van de demo</h3>
+              <ul>
+                <li>Je rijdt in third-person over een 3D-circuit.</li>
+                <li>Checkpoints moeten in de juiste volgorde worden gepakt.</li>
+                <li>Na checkpoint 8 start automatisch de volgende ronde.</li>
+                <li>Na 3 rondes heb je de race succesvol voltooid.</li>
+                <li>Botsingen met verkeer of te ver van de baan = game over.</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <section class="panel" id="features" data-tab-panel>
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Game-informatie</p>
+            <h2>Mechanics, ontwerp en technische uitwerking</h2>
+          </div>
+
+          <div class="card-grid">
+            <article class="glass-card" data-reveal>
+              <h3>Besturing en gevoel</h3>
+              <p>
+                De auto reageert direct op input, met remkracht, snelheidopbouw en nitro als extra versnelling.
+                Daardoor voelt de gameplay actief en controleerbaar.
+              </p>
+            </article>
+            <article class="glass-card" data-reveal>
+              <h3>Checkpointsysteem</h3>
+              <p>
+                De race gebruikt een vaste volgorde van checkpoints per ronde. Dit zorgt voor structuur en voorkomt dat
+                je delen van het circuit overslaat.
+              </p>
+            </article>
+            <article class="glass-card" data-reveal>
+              <h3>Visuele stijl</h3>
+              <p>
+                De interface combineert grote typografie, subtiele gradients en glasachtige panelen voor een moderne,
+                professionele gamepresentatie.
+              </p>
+            </article>
+            <article class="glass-card" data-reveal>
+              <h3>Technische kern</h3>
+              <p>
+                De demo draait op Three.js met een derde-persoons camera, dynamische verkeersobjecten,
+                botsingsdetectie en realtime HUD-updates.
+              </p>
+            </article>
+          </div>
+
+          <section class="home-block" data-reveal>
+            <h2>Waarom de website als geheel professioneel is</h2>
+            <p>
+              De site is niet alleen een visuele mockup. Elke tab bevat inhoud met functie: Start geeft context,
+              Demo is echt speelbaar, Game-info legt keuzes uit en Video ondersteunt de presentatie met extra toelichting.
+              Daardoor vormt het project één consistent en compleet geheel.
+            </p>
+          </section>
+        </section>
+
+        <section class="panel" id="media" data-tab-panel>
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Video & toelichting</p>
+            <h2>Gameplaytrailer van de demo</h2>
+            <p>
+              In deze video zie je het type racegevoel waar de demo op is gebaseerd: hoge snelheid, third-person camera,
+              strakke bochten en focus op flow. Daarna kun je direct de speelbare demo openen om het zelf te testen.
+            </p>
+          </div>
+
+          <div class="media-frame" data-reveal>
+            <iframe
+              title="Ultima Drive gameplayvideo"
+              src="https://www.youtube-nocookie.com/embed/6R4v5KaQ5DU"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <section class="home-block media-note" data-reveal>
+            <h3>Opmerking bij de video</h3>
+            <p>
+              Als je je eigen opgenomen gameplay hebt, kun je deze video vervangen door jouw definitieve trailer.
+              De sectie is hiervoor al klaar en kan direct in je eindpresentatie gebruikt worden.
+            </p>
+          </section>
+        </section>
+      </main>
+
+      <footer class="footer container">
+        <p>© 2026 Ultima Drive — Professionele website met speelbare 3D-racedemo</p>
+      </footer>
+    </div>
+  </body>
+</html>
